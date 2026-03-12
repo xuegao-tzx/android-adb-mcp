@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android-adb"
+version = "0.1.0"
+description = "用于 Android 自动化的 MCP 服务器"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+keywords = ["android", "adb", "mcp", "automation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "mcp>=1.26.0",
+    "pure-python-adb>=0.3.0.dev0",
+    "PyYAML>=6.0.3",
+    "Pillow>=12.1.1",
+    "pytesseract>=0.3.13",
+]
+
+[project.scripts]
+android-adb = "android_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/xuegao-tzx/android-adb-mcp"
+Repository = "https://github.com/xuegao-tzx/android-adb-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
